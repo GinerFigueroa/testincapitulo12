@@ -1247,3 +1247,373 @@
 </div>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suite de Pruebas de Software — Resumen y Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F4EF;
+    --surface:#FFFFFF;
+    --ink:#1C2321;
+    --ink-soft:#5B6360;
+    --teal:#0E7C7B;
+    --teal-deep:#0B5E5D;
+    --amber:#E2A33D;
+    --success:#1A7F37;
+    --success-bg:#E1F5E5;
+    --danger:#C53030;
+    --danger-bg:#FBE4E4;
+    --border:#DDD8CC;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; margin:0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px 80px;}
+
+  /* ---------- HERO / DASHBOARD ---------- */
+  .hero{
+    background:linear-gradient(135deg,var(--teal-deep),var(--teal));
+    color:#F2FBF9;
+    padding:36px 20px 28px;
+  }
+  .hero-inner{max-width:880px; margin:0 auto;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    opacity:.85;
+  }
+  .hero h1{font-size:28px; line-height:1.25; margin-top:8px; font-weight:700;}
+  .hero p{margin:10px 0 0; font-size:14.5px; line-height:1.55; opacity:.92; max-width:620px;}
+
+  .dashboard{
+    position:sticky; top:0; z-index:50;
+    background:var(--teal-deep);
+    border-bottom:1px solid rgba(255,255,255,.15);
+  }
+  .dash-inner{
+    max-width:880px; margin:0 auto; padding:12px 20px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .dash-stat{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#EAF7F4; white-space:nowrap;}
+  .dash-stat b{font-size:14px; display:block; font-family:'Space Grotesk',sans-serif;}
+  .dash-bar{
+    flex:1 1 140px; min-width:120px; height:8px; border-radius:99px;
+    background:rgba(255,255,255,.18); overflow:hidden;
+  }
+  .dash-bar-fill{height:100%; width:0%; background:var(--amber); transition:width .35s ease;}
+  .dash-reset{
+    margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:11.5px;
+    background:transparent; color:#EAF7F4; border:1px solid rgba(255,255,255,.35);
+    padding:6px 10px; border-radius:6px; cursor:pointer; letter-spacing:.04em;
+  }
+  .dash-reset:hover{background:rgba(255,255,255,.12);}
+
+  /* ---------- SUMMARY SECTION ---------- */
+  .section-title{
+    margin:46px 0 6px; font-size:21px; font-weight:700; display:flex; align-items:center; gap:10px;
+  }
+  .section-title .tag{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--teal-deep);
+    background:#E1F0EE; padding:3px 8px; border-radius:5px; letter-spacing:.05em;
+  }
+  .section-sub{color:var(--ink-soft); font-size:14px; margin:6px 0 20px; line-height:1.55;}
+
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:18px 20px; margin-bottom:14px;
+  }
+
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  th{
+    text-align:left; font-family:'Space Grotesk',sans-serif; font-size:12.5px;
+    text-transform:uppercase; letter-spacing:.04em; color:var(--teal-deep);
+    border-bottom:2px solid var(--border); padding:8px 10px;
+  }
+  td{padding:10px; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.45;}
+  tr:last-child td{border-bottom:none;}
+  td.attr{font-weight:600; font-family:'Space Grotesk',sans-serif; white-space:nowrap;}
+
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace; font-size:12px; padding:6px 10px;
+    border-radius:99px; border:1px solid var(--border); background:var(--paper);
+  }
+  .chip.fn{border-color:#BFE3CB; color:#1A7F37; background:#F0FAF2;}
+  .chip.nf{border-color:#F1CDA0; color:#A35D0E; background:#FCF3E7;}
+  .twocol{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .twocol h3{font-size:13px; margin-bottom:8px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  @media(max-width:600px){.twocol{grid-template-columns:1fr;}}
+
+  /* ---------- QUIZ ---------- */
+  .qcard{
+    background:var(--surface); border:1px solid var(--border); border-left:5px solid var(--border);
+    border-radius:8px; padding:16px 18px 18px; margin-bottom:14px; transition:border-color .2s;
+  }
+  .qcard.answered.correct{border-left-color:var(--success);}
+  .qcard.answered.wrong{border-left-color:var(--danger);}
+  .qhead{display:flex; align-items:baseline; gap:10px; margin-bottom:8px;}
+  .tcid{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--teal-deep); font-weight:600;}
+  .status-tag{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; letter-spacing:.05em;
+    padding:2px 7px; border-radius:4px; display:none;
+  }
+  .qcard.answered.correct .status-tag{display:inline-block; background:var(--success-bg); color:var(--success);}
+  .qcard.answered.wrong .status-tag{display:inline-block; background:var(--danger-bg); color:var(--danger);}
+  .qtext{font-size:15px; font-weight:600; margin-bottom:12px; line-height:1.4;}
+  .opts{display:flex; flex-direction:column; gap:7px;}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left;
+    background:var(--paper); border:1px solid var(--border); border-radius:7px;
+    padding:9px 12px; font-size:13.5px; line-height:1.4; cursor:pointer; color:var(--ink);
+    font-family:'Inter',sans-serif; transition:background .15s, border-color .15s;
+  }
+  .opt:hover{background:#EFEBE0;}
+  .opt .letter{
+    font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--teal-deep);
+    flex-shrink:0;
+  }
+  .qcard.answered .opt{cursor:default;}
+  .qcard.answered .opt:hover{background:var(--paper);}
+  .opt.sel-correct{background:var(--success-bg); border-color:var(--success); color:#0F4823;}
+  .opt.sel-correct .letter{color:var(--success);}
+  .opt.sel-wrong{background:var(--danger-bg); border-color:var(--danger); color:#7A1F1F;}
+  .opt.sel-wrong .letter{color:var(--danger);}
+  .opt.reveal-correct{background:var(--success-bg); border-color:var(--success); color:#0F4823;}
+  .opt.reveal-correct .letter{color:var(--success);}
+  .opt.dim{opacity:.55;}
+
+  footer{text-align:center; color:var(--ink-soft); font-size:12px; padding:30px 0 10px; font-family:'JetBrains Mono',monospace;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">QA · Pruebas de Software</div>
+    <h1>Resumen y Quiz de Pruebas Funcionales y No Funcionales</h1>
+    <p>Repaso de atributos de calidad (mantenibilidad, confiabilidad, portabilidad) y de los 20 tipos de prueba funcional y no funcional, seguido de un banco de 50 preguntas tipo test.</p>
+  </div>
+</div>
+
+<div class="dashboard">
+  <div class="dash-inner">
+    <div class="dash-stat">RESPONDIDAS<b id="statAnswered">0/50</b></div>
+    <div class="dash-stat">CORRECTAS<b id="statCorrect" style="color:#9EE6B8;">0</b></div>
+    <div class="dash-stat">INCORRECTAS<b id="statWrong" style="color:#F3B0B0;">0</b></div>
+    <div class="dash-bar"><div class="dash-bar-fill" id="dashFill"></div></div>
+    <div class="dash-stat">SCORE<b id="statScore">0%</b></div>
+    <button class="dash-reset" id="resetBtn">↺ REINICIAR</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="section-title"><span class="tag">01</span> Atributos de calidad</div>
+  <p class="section-sub">Mantenibilidad, confiabilidad y portabilidad: tres atributos de calidad no funcional que determinan qué tan bien envejece y se adapta un sistema.</p>
+  <div class="card">
+    <table>
+      <tr><th>Tipo</th><th>¿Qué evalúa?</th><th>Métrica principal</th><th>Beneficio</th></tr>
+      <tr>
+        <td class="attr">Mantenibilidad</td>
+        <td>Facilidad para analizar, modificar, corregir y probar el software.</td>
+        <td>Modularidad, reusabilidad, analizabilidad, modificabilidad, testeabilidad.</td>
+        <td>Reduce el esfuerzo y costo de mantenimiento.</td>
+      </tr>
+      <tr>
+        <td class="attr">Confiabilidad</td>
+        <td>Capacidad del sistema para funcionar correctamente y recuperarse de fallos.</td>
+        <td>Tasa de fallos, MTBF, MTTR, disponibilidad.</td>
+        <td>Aumenta estabilidad, continuidad y confianza del usuario.</td>
+      </tr>
+      <tr>
+        <td class="attr">Portabilidad</td>
+        <td>Facilidad para ejecutar el software en diferentes entornos.</td>
+        <td>Compatibilidad entre SO, navegadores, dispositivos y versiones.</td>
+        <td>Permite migrar el software con pocos cambios.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section-title"><span class="tag">02</span> Funcionales vs. no funcionales</div>
+  <p class="section-sub">Funcionales = "¿hace el sistema lo que debe hacer?" · No funcionales = "¿qué tan bien lo hace?"</p>
+  <div class="card twocol">
+    <div>
+      <h3>Funcionales (8)</h3>
+      <div class="chip-row">
+        <span class="chip fn">Unitarias</span><span class="chip fn">Integración</span>
+        <span class="chip fn">Sistema</span><span class="chip fn">Sanidad</span>
+        <span class="chip fn">Humo</span><span class="chip fn">Interfaz</span>
+        <span class="chip fn">Regresión</span><span class="chip fn">Aceptación</span>
+      </div>
+    </div>
+    <div>
+      <h3>No funcionales (12)</h3>
+      <div class="chip-row">
+        <span class="chip nf">Rendimiento</span><span class="chip nf">Carga</span>
+        <span class="chip nf">Estrés</span><span class="chip nf">Volumen</span>
+        <span class="chip nf">Seguridad</span><span class="chip nf">Compatibilidad</span>
+        <span class="chip nf">Instalación</span><span class="chip nf">Recuperación</span>
+        <span class="chip nf">Confiabilidad</span><span class="chip nf">Usabilidad</span>
+        <span class="chip nf">Conformidad</span><span class="chip nf">Localización</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="tag">03</span> Banco de preguntas</div>
+  <p class="section-sub">50 preguntas de opción múltiple (a–e). Toca una alternativa: se marca en <b style="color:var(--success);">verde</b> si es correcta o en <b style="color:var(--danger);">rojo</b> si es incorrecta (y se revela la correcta).</p>
+
+  <div id="quiz"></div>
+
+</div>
+
+<footer>TEST SUITE · 50/50 CASES LOADED</footer>
+
+<script>
+const questions = [
+{q:"¿Qué evalúa la mantenibilidad de un software?", o:["La velocidad de respuesta del sistema","La facilidad para analizar, modificar, corregir y probar el software","La capacidad de recuperarse de fallos","La compatibilidad con distintos navegadores","La cantidad de usuarios simultáneos soportados"], c:1},
+{q:"¿Cuál es una métrica principal de la mantenibilidad?", o:["MTBF","Tasa de fallos","Modularidad y reusabilidad","Disponibilidad","Compatibilidad entre sistemas operativos"], c:2},
+{q:"¿Qué beneficio aporta una buena mantenibilidad?", o:["Aumenta la velocidad de carga","Reduce el esfuerzo y costo de mantenimiento","Permite ejecutar el software en distintos entornos","Aumenta el número de usuarios soportados","Mejora la seguridad del sistema"], c:1},
+{q:"¿Qué evalúa la confiabilidad de un sistema?", o:["La facilidad de instalación","La capacidad del sistema para funcionar correctamente y recuperarse de fallos","La facilidad para modificar el código","La adaptación a distintos idiomas","El uso de recursos de hardware"], c:1},
+{q:"¿Cuál de las siguientes es una métrica de confiabilidad?", o:["Modularidad","Testeabilidad","MTBF (tiempo medio entre fallos)","Compatibilidad entre navegadores","Analizabilidad"], c:2},
+{q:"¿Qué significa MTTR?", o:["Tiempo medio entre fallos","Tasa máxima de transferencia de red","Tiempo medio de recuperación","Métrica total de testeabilidad","Tiempo mínimo de respuesta"], c:2},
+{q:"¿Qué evalúa la portabilidad de un software?", o:["La facilidad para ejecutar el software en diferentes entornos","La capacidad de recuperación ante fallos","La facilidad para corregir errores","El tiempo medio entre fallos","La velocidad de procesamiento de datos"], c:0},
+{q:"¿Cuál es un beneficio de la portabilidad?", o:["Aumenta la disponibilidad del sistema","Reduce el tiempo de mantenimiento","Permite utilizar y migrar el software a distintos entornos con pocos cambios","Mejora la tasa de fallos","Incrementa la modularidad del código"], c:2},
+{q:"¿Cuál de estas NO es una métrica de portabilidad?", o:["Compatibilidad entre sistemas operativos","Compatibilidad entre navegadores","Compatibilidad entre dispositivos","MTBF","Compatibilidad entre versiones"], c:3},
+{q:"¿Qué verifican las pruebas unitarias?", o:["El funcionamiento de una unidad pequeña de código, como una función o método","La integración entre módulos","El sistema completo","El cumplimiento de normas legales","La velocidad de respuesta del sistema"], c:0},
+{q:"¿Cuál es un ejemplo típico de prueba unitaria?", o:["Realizar una compra completa en una tienda virtual","Comprobar que una función suma correctamente dos números","Verificar el inicio de sesión tras una corrección","Probar 500 usuarios conectados simultáneamente","Validar el cumplimiento de un estándar de seguridad"], c:1},
+{q:"¿Qué verifican las pruebas de integración?", o:["Que varios módulos trabajen correctamente juntos","Que el sistema cumpla los requisitos del cliente","Que el software se instale correctamente","Que el sistema resista picos extremos de tráfico","Que el sistema use poco hardware"], c:0},
+{q:"¿Cuál es un ejemplo de prueba de integración?", o:["Verificar que una función calcule un promedio","Comprobar que el módulo de ventas guarde correctamente los datos en la base de datos","Validar el diseño visual de un botón","Medir el tiempo de carga de una página","Comprobar la traducción de la interfaz"], c:1},
+{q:"¿Qué evalúan las pruebas de sistema?", o:["Una sola función aislada","El sistema completo para verificar que cumple los requisitos","La capacidad de recuperación ante fallos","El comportamiento bajo carga extrema","La compatibilidad entre navegadores"], c:1},
+{q:"¿Qué objetivo tienen las pruebas de sanidad (Sanity Testing)?", o:["Validar el sistema completo de principio a fin","Comprobar rápidamente que una funcionalidad corregida funciona antes de pruebas más extensas","Medir el rendimiento bajo estrés","Verificar la instalación del software","Comprobar el cumplimiento normativo"], c:1},
+{q:"¿Qué buscan validar las pruebas de humo (Smoke Testing)?", o:["Las funciones básicas del sistema para determinar si puede continuar siendo probado","La seguridad ante accesos no autorizados","El comportamiento con millones de registros","La adaptación a distintos idiomas","La recuperación tras una caída del servidor"], c:0},
+{q:"¿Cuál es la diferencia clave entre pruebas de humo y de sanidad?", o:["Las de humo prueban una corrección específica; las de sanidad validan todo el sistema","Las de humo validan funciones básicas generales; las de sanidad verifican una funcionalidad específica recién corregida","Son exactamente lo mismo","Las de sanidad se hacen antes del desarrollo","Las de humo solo aplican a bases de datos"], c:1},
+{q:"¿Qué verifican las pruebas de interfaz?", o:["La comunicación entre módulos o sistemas","La velocidad de respuesta del servidor","El cumplimiento de normas de seguridad","La facilidad de instalación","La estabilidad a largo plazo"], c:0},
+{q:"¿Qué garantizan las pruebas de regresión?", o:["Que el sistema soporte miles de usuarios","Que los cambios realizados no hayan dañado funcionalidades existentes","Que el software se adapte a distintos idiomas","Que el sistema cumpla normas legales","Que la instalación sea exitosa"], c:1},
+{q:"¿Cuál es un ejemplo de prueba de regresión?", o:["Comprobar que las opciones de pago anteriores sigan funcionando tras agregar una nueva","Verificar que un botón cambie de color al pasar el mouse","Medir cuánto tarda en cargar una página","Validar el cumplimiento de un estándar ISO","Probar el sistema con 10 000 usuarios simultáneos"], c:0},
+{q:"¿Qué validan las pruebas de aceptación?", o:["Que el sistema cumple las necesidades del usuario o cliente","Que el código tenga buena modularidad","Que el sistema resista fallos de hardware","Que la base de datos procese grandes volúmenes","Que el sistema se ejecute en distintos sistemas operativos"], c:0},
+{q:"¿Quién suele ejecutar las pruebas de aceptación antes de aprobar la entrega?", o:["Solo los desarrolladores","El cliente o usuario final","Únicamente el equipo de seguridad","El proveedor de hosting","El sistema operativo automáticamente"], c:1},
+{q:"¿Qué evalúan las pruebas de rendimiento?", o:["Velocidad, tiempos de respuesta y uso de recursos","El cumplimiento de requisitos funcionales","La traducción del sistema a otros idiomas","La compatibilidad con versiones anteriores","La facilidad de instalación"], c:0},
+{q:"¿Qué evalúan las pruebas de carga?", o:["El comportamiento del sistema bajo la cantidad normal esperada de usuarios","El comportamiento bajo condiciones extremas","El manejo de grandes volúmenes de datos","Las vulnerabilidades de seguridad","La instalación y desinstalación del software"], c:0},
+{q:"¿Qué evalúan las pruebas de estrés?", o:["El comportamiento del sistema bajo condiciones extremas","La cantidad normal esperada de usuarios","La facilidad de uso del sistema","El cumplimiento de normas legales","La adaptación a distintos idiomas"], c:0},
+{q:"¿Cuál es la diferencia entre pruebas de carga y de estrés?", o:["Son lo mismo","La carga evalúa condiciones normales esperadas; el estrés evalúa condiciones extremas","La carga se hace antes del desarrollo y el estrés después","El estrés solo aplica a bases de datos","La carga mide seguridad y el estrés mide usabilidad"], c:1},
+{q:"Si una prueba simula 10 000 usuarios conectados al mismo tiempo en condiciones extremas, ¿qué tipo de prueba es?", o:["Prueba de carga","Prueba de estrés","Prueba de volumen","Prueba de instalación","Prueba de localización"], c:1},
+{q:"Si una prueba simula 500 usuarios conectados simultáneamente en condiciones normales, ¿qué tipo de prueba es?", o:["Prueba de estrés","Prueba de carga","Prueba de recuperación","Prueba de conformidad","Prueba de usabilidad"], c:1},
+{q:"¿Qué evalúan las pruebas de volumen?", o:["El manejo de grandes cantidades de datos","La cantidad de usuarios simultáneos","La seguridad ante accesos no autorizados","La instalación del software","La traducción a otros idiomas"], c:0},
+{q:"¿Cuál es un ejemplo de prueba de volumen?", o:["Procesar millones de registros en una base de datos","Verificar el inicio de sesión","Medir el tiempo de carga de una página","Comprobar el funcionamiento en Chrome y Firefox","Validar el cumplimiento de un estándar"], c:0},
+{q:"¿Qué buscan las pruebas de seguridad?", o:["Vulnerabilidades y accesos no autorizados","La velocidad de respuesta del sistema","La compatibilidad entre navegadores","El cumplimiento de requisitos del cliente","La facilidad de mantenimiento del código"], c:0},
+{q:"¿Cuál es un ejemplo de prueba de seguridad?", o:["Intentar acceder al sistema sin credenciales válidas","Comprobar que una función sume correctamente","Medir el tiempo medio entre fallos","Verificar la traducción de fechas y monedas","Validar la instalación en una nueva computadora"], c:0},
+{q:"¿Qué verifican las pruebas de compatibilidad?", o:["El funcionamiento del sistema en diferentes entornos (navegadores, sistemas operativos, dispositivos)","La capacidad de recuperación ante fallos","El cumplimiento de normas de seguridad","La facilidad de modificar el código","El tiempo de respuesta bajo carga"], c:0},
+{q:"¿Cuál es un ejemplo de prueba de compatibilidad?", o:["Probar el sistema en Chrome, Firefox, Edge, Windows y Linux","Procesar millones de registros","Intentar acceder sin credenciales válidas","Reiniciar el servidor tras una caída","Mostrar fechas en español e inglés"], c:0},
+{q:"¿Qué comprueban las pruebas de instalación?", o:["Que la aplicación pueda instalarse, actualizarse y desinstalarse correctamente","Que el sistema funcione sin interrupciones durante días","Que el sistema soporte grandes volúmenes de datos","Que el sistema sea fácil de usar","Que el sistema cumpla normas de calidad"], c:0},
+{q:"¿Qué verifican las pruebas de recuperación?", o:["Que el sistema se recupere correctamente después de una falla","Que el sistema soporte miles de usuarios","Que el sistema sea compatible con distintos dispositivos","Que el sistema cumpla regulaciones legales","Que el sistema tenga una interfaz atractiva"], c:0},
+{q:"¿Cuál es un ejemplo de prueba de recuperación?", o:["Reiniciar el servidor después de una caída y validar que los datos sigan disponibles","Comprobar el funcionamiento en distintos navegadores","Verificar la traducción del sistema","Medir el tiempo de carga de una página","Probar la instalación en una nueva computadora"], c:0},
+{q:"¿Qué evalúan las pruebas de confiabilidad como tipo de prueba no funcional?", o:["La estabilidad y continuidad del sistema durante su operación","La facilidad de modificar el código fuente","La compatibilidad entre versiones de software","El cumplimiento de estándares legales","La traducción a distintos idiomas"], c:0},
+{q:"¿Cuál es un ejemplo de prueba de confiabilidad?", o:["Ejecutar el sistema durante varios días sin interrupciones","Comprobar una función matemática","Validar el diseño de una interfaz","Medir el tiempo de respuesta ante una solicitud","Probar con 10 000 usuarios simultáneos"], c:0},
+{q:"¿Qué evalúan las pruebas de usabilidad?", o:["La facilidad de uso para los usuarios","La velocidad de procesamiento de datos","La seguridad ante ataques externos","La compatibilidad con sistemas operativos","El cumplimiento de normas internacionales"], c:0},
+{q:"¿Cuál es un ejemplo de prueba de usabilidad?", o:["Verificar si un usuario puede completar una compra sin ayuda","Comprobar que la API envíe datos correctamente","Medir el tiempo medio de recuperación","Validar el cumplimiento de un estándar de calidad","Probar la instalación del sistema"], c:0},
+{q:"¿Qué verifican las pruebas de conformidad?", o:["El cumplimiento de normas, estándares o regulaciones","La velocidad de respuesta del sistema","La facilidad de modificar el código","La adaptación a distintos idiomas","El comportamiento bajo carga extrema"], c:0},
+{q:"¿Cuál es un ejemplo de prueba de conformidad?", o:["Comprobar el cumplimiento de estándares de seguridad o calidad","Medir cuánto tarda en cargar una página","Verificar el inicio de sesión","Procesar millones de registros","Probar en distintos navegadores"], c:0},
+{q:"¿Qué verifican las pruebas de localización?", o:["La adaptación a idiomas, regiones y formatos locales","La capacidad de recuperación ante fallos","El rendimiento bajo carga","La seguridad del sistema","La facilidad de instalación"], c:0},
+{q:"¿Cuál es un ejemplo de prueba de localización?", o:["Mostrar correctamente fechas, monedas e idioma en español o inglés","Probar el sistema con miles de usuarios","Verificar el cumplimiento de un estándar ISO","Comprobar la integración entre módulos","Reiniciar el servidor tras una caída"], c:0},
+{q:"¿Qué pregunta responden las pruebas funcionales?", o:["¿Qué tan bien lo hace el sistema?","¿Hace el sistema lo que debe hacer?","¿Cuánto tarda en responder el sistema?","¿Es compatible con otros sistemas?","¿Es fácil de instalar?"], c:1},
+{q:"¿Qué pregunta responden las pruebas no funcionales?", o:["¿Hace el sistema lo que debe hacer?","¿Qué tan bien lo hace el sistema?","¿Cumple el sistema los requisitos del cliente?","¿Está libre de errores de lógica?","¿Se integran correctamente los módulos?"], c:1},
+{q:"¿Cuál de las siguientes es una prueba funcional?", o:["Prueba de estrés","Prueba de regresión","Prueba de usabilidad","Prueba de localización","Prueba de rendimiento"], c:1},
+{q:"¿Cuál de las siguientes es una prueba no funcional?", o:["Prueba de aceptación","Prueba de integración","Prueba de seguridad","Prueba unitaria","Prueba de sistema"], c:2},
+{q:"¿Cuál de los siguientes NO pertenece a las pruebas funcionales?", o:["Pruebas de sistema","Pruebas de humo","Pruebas de carga","Pruebas de aceptación","Pruebas de integración"], c:2}
+];
+
+const letters = ["a","b","c","d","e"];
+const quizEl = document.getElementById("quiz");
+let answeredCount = 0, correctCount = 0;
+
+questions.forEach((item, qi) => {
+  const card = document.createElement("div");
+  card.className = "qcard";
+  card.id = "q" + qi;
+
+  const head = document.createElement("div");
+  head.className = "qhead";
+  head.innerHTML = `<span class="tcid">TC-${String(qi+1).padStart(3,"0")}</span><span class="status-tag">— PASS / FAIL</span>`;
+  card.appendChild(head);
+
+  const qtext = document.createElement("div");
+  qtext.className = "qtext";
+  qtext.textContent = (qi+1) + ". " + item.q;
+  card.appendChild(qtext);
+
+  const opts = document.createElement("div");
+  opts.className = "opts";
+
+  item.o.forEach((optText, oi) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = `<span class="letter">${letters[oi]})</span><span>${optText}</span>`;
+    btn.addEventListener("click", () => handleAnswer(qi, oi, card, opts));
+    opts.appendChild(btn);
+  });
+
+  card.appendChild(opts);
+  quizEl.appendChild(card);
+});
+
+function handleAnswer(qi, chosen, card, optsEl) {
+  if (card.classList.contains("answered")) return;
+  card.classList.add("answered");
+  const correctIdx = questions[qi].c;
+  const isCorrect = chosen === correctIdx;
+
+  const allOpts = optsEl.querySelectorAll(".opt");
+  allOpts.forEach((btn, idx) => {
+    if (idx === chosen && isCorrect) btn.classList.add("sel-correct");
+    else if (idx === chosen && !isCorrect) btn.classList.add("sel-wrong");
+    else if (idx === correctIdx) btn.classList.add("reveal-correct");
+    else btn.classList.add("dim");
+  });
+
+  card.classList.add(isCorrect ? "correct" : "wrong");
+  const statusTag = card.querySelector(".status-tag");
+  statusTag.textContent = isCorrect ? "PASS" : "FAIL";
+
+  answeredCount++;
+  if (isCorrect) correctCount++;
+  updateDashboard();
+}
+
+function updateDashboard() {
+  document.getElementById("statAnswered").textContent = answeredCount + "/" + questions.length;
+  document.getElementById("statCorrect").textContent = correctCount;
+  document.getElementById("statWrong").textContent = answeredCount - correctCount;
+  const pct = answeredCount ? Math.round((correctCount/answeredCount)*100) : 0;
+  document.getElementById("statScore").textContent = pct + "%";
+  document.getElementById("dashFill").style.width = (answeredCount/questions.length*100) + "%";
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  answeredCount = 0; correctCount = 0;
+  document.querySelectorAll(".qcard").forEach(card => {
+    card.classList.remove("answered","correct","wrong");
+    card.querySelector(".status-tag").textContent = "— PASS / FAIL";
+    card.querySelectorAll(".opt").forEach(btn => {
+      btn.classList.remove("sel-correct","sel-wrong","reveal-correct","dim");
+    });
+  });
+  updateDashboard();
+});
+</script>
+</body>
+</html>
